@@ -1,0 +1,68 @@
+{
+  "version": 1,
+  "author": "Christmas sound-and-light maker",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "wokwi-arduino-uno", "id": "uno", "top": 170, "left": 20, "attrs": {} },
+    { "type": "wokwi-breadboard-half", "id": "bb1", "top": 15, "left": 370, "attrs": {} },
+
+    { "type": "wokwi-led", "id": "red1", "top": 40, "left": 700, "attrs": { "color": "red" } },
+    { "type": "wokwi-led", "id": "red2", "top": 75, "left": 700, "attrs": { "color": "red" } },
+    { "type": "wokwi-led", "id": "yellow1", "top": 110, "left": 700, "attrs": { "color": "yellow" } },
+    { "type": "wokwi-led", "id": "yellow2", "top": 145, "left": 700, "attrs": { "color": "yellow" } },
+    { "type": "wokwi-led", "id": "green1", "top": 180, "left": 700, "attrs": { "color": "green" } },
+    { "type": "wokwi-led", "id": "green2", "top": 215, "left": 700, "attrs": { "color": "green" } },
+    { "type": "wokwi-led", "id": "blue1", "top": 250, "left": 700, "attrs": { "color": "blue" } },
+    { "type": "wokwi-led", "id": "blue2", "top": 285, "left": 700, "attrs": { "color": "blue" } },
+
+    { "type": "wokwi-resistor", "id": "r1", "top": 40, "left": 805, "attrs": { "value": "330" } },
+    { "type": "wokwi-resistor", "id": "r2", "top": 75, "left": 805, "attrs": { "value": "330" } },
+    { "type": "wokwi-resistor", "id": "r3", "top": 110, "left": 805, "attrs": { "value": "330" } },
+    { "type": "wokwi-resistor", "id": "r4", "top": 145, "left": 805, "attrs": { "value": "330" } },
+    { "type": "wokwi-resistor", "id": "r5", "top": 180, "left": 805, "attrs": { "value": "330" } },
+    { "type": "wokwi-resistor", "id": "r6", "top": 215, "left": 805, "attrs": { "value": "330" } },
+    { "type": "wokwi-resistor", "id": "r7", "top": 250, "left": 805, "attrs": { "value": "330" } },
+    { "type": "wokwi-resistor", "id": "r8", "top": 285, "left": 805, "attrs": { "value": "330" } },
+
+    { "type": "wokwi-slide-switch", "id": "sw1", "top": 410, "left": 480, "attrs": {} },
+    { "type": "wokwi-buzzer", "id": "buzzer1", "top": 405, "left": 670, "attrs": {} }
+  ],
+  "connections": [
+    [ "uno:GND.1", "bb1:bn.1", "black", [] ],
+
+    [ "uno:2", "red1:A", "red", [] ],
+    [ "uno:2", "red2:A", "red", [] ],
+    [ "red1:C", "r1:1", "black", [] ],
+    [ "red2:C", "r2:1", "black", [] ],
+    [ "r1:2", "bb1:bn.5", "black", [] ],
+    [ "r2:2", "bb1:bn.7", "black", [] ],
+
+    [ "uno:3", "yellow1:A", "yellow", [] ],
+    [ "uno:3", "yellow2:A", "yellow", [] ],
+    [ "yellow1:C", "r3:1", "black", [] ],
+    [ "yellow2:C", "r4:1", "black", [] ],
+    [ "r3:2", "bb1:bn.10", "black", [] ],
+    [ "r4:2", "bb1:bn.12", "black", [] ],
+
+    [ "uno:4", "green1:A", "green", [] ],
+    [ "uno:4", "green2:A", "green", [] ],
+    [ "green1:C", "r5:1", "black", [] ],
+    [ "green2:C", "r6:1", "black", [] ],
+    [ "r5:2", "bb1:bn.15", "black", [] ],
+    [ "r6:2", "bb1:bn.17", "black", [] ],
+
+    [ "uno:5", "blue1:A", "blue", [] ],
+    [ "uno:5", "blue2:A", "blue", [] ],
+    [ "blue1:C", "r7:1", "black", [] ],
+    [ "blue2:C", "r8:1", "black", [] ],
+    [ "r7:2", "bb1:bn.20", "black", [] ],
+    [ "r8:2", "bb1:bn.22", "black", [] ],
+
+    [ "uno:6", "sw1:1", "green", [] ],
+    [ "sw1:2", "bb1:bn.25", "black", [] ],
+
+    [ "uno:8", "buzzer1:1", "purple", [] ],
+    [ "buzzer1:2", "bb1:bn.28", "black", [] ]
+  ],
+  "dependencies": {}
+}
