@@ -83,6 +83,12 @@ byte songIndex = 0;
 unsigned long eventStartedAt = 0;
 bool eventActive = false;
 bool inRepeatPause = false;
+bool isPlaying = false;
+bool lastButtonReading = HIGH;
+bool stableButtonState = HIGH;
+unsigned long lastDebounceTime = 0;
+
+const unsigned long DEBOUNCE_DELAY = 35;
 
 void allOff() {
   noTone(BUZZER_PIN);
@@ -118,7 +124,29 @@ void startEvent() {
   eventStartedAt = millis();
   eventActive = true;
 }
+void updateButton() {
+  bool reading = digitalRead(SWITCH_PIN);
 
+  if (reading != lastButtonReading) {
+    lastDebounceTime = millis();
+  }
+
+  if (millis() - lastDebounceTime > DEBOUNCE_DELAY) {
+    if (reading != stableButtonState) {
+      stableButtonState = reading;
+
+      if (stableButtonState == LOW) {
+        isPlaying = !isPlaying;
+
+        if (!isPlaying) {
+          resetSong();
+        }
+      }
+    }
+  }
+
+  lastButtonReading = reading;
+}
 void setup() {
   pinMode(SWITCH_PIN, INPUT_PULLUP);
   pinMode(BUZZER_PIN, OUTPUT);
@@ -129,13 +157,13 @@ void setup() {
 
   resetSong();
 }
-
 void loop() {
-  // Switch connected to GND = ON.
-  if (digitalRead(SWITCH_PIN) == HIGH) {
-    resetSong();
-    return;
-  }
+ updateButton();
+
+if (!isPlaying) {
+  allOff();
+  return;
+}
 
   unsigned long now = millis();
 
