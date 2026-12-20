@@ -64,7 +64,7 @@ Each LED has its own 330 ohm resistor connected to GND.
 6. Turn the switch off to stop the music and LEDs immediately.
 7. After testing, unplug USB and use the 9V battery through the Arduino barrel jack.
 
-> Do not connect LEDs directly to the 9V battery. The Arduino pins power the LEDs through their resistors.
+> > This is a beginner project, so please check and test the Wokwi simulation before building or running it with real hardware.
 
 ## Files
 
