@@ -21,7 +21,7 @@ Click the slide switch in Wokwi to start or stop the music.
 - Repeats the Jingle Bells chorus
 - Uses separated beeps instead of one continuous tone
 - Four pairs of LEDs chase with the music
-- Rocker switch immediately starts or stops the project
+- Button which on/off the entire thing
 - Runs from USB while programming or a 9V battery after uploading
 
 ## Materials Used
@@ -36,7 +36,7 @@ Click the slide switch in Wokwi to start or stop the music.
 - 8 × 330 ohm resistors  
   - One resistor is needed for every LED
 - Small rocker switch
-- Passive buzzer
+- buzzer
 - Male-to-male jumper wires
 - 9V battery with snap clip and 2.1mm barrel plug
 
