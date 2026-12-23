@@ -36,7 +36,7 @@ Click the slide switch in Wokwi to start or stop the music.
 - 8 × 330 ohm resistors  
   - One resistor is needed for every LED
 - Small rocker switch
-- buzzer
+-buzzer
 - Male-to-male jumper wires
 - 9V battery with snap clip and 2.1mm barrel plug
 
